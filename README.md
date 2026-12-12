@@ -9,7 +9,7 @@
 
 ## Setup
 
-Create and activate a virtual environment, then install the project dependencies:
+Create and activate a virtual environment, Then install the project dependencies:
 
 ```bash
 python -m venv venv
