@@ -1,0 +1,2 @@
+Method,Training_samples,Holdout_samples,Features,R2,RMSE,MAE,Model
+Train through 2020; hold out 2025,8105,1621,NDVI|NDBI|LST_Night|Population|Year,0.495797527364894,1.0701605245380486,0.8822557571703142,Gradient Boosting

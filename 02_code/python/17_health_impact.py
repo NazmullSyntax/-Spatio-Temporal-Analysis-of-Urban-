@@ -15,15 +15,21 @@ not measured health outcomes.
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import os
 
 print("=" * 60)
 print("HEALTH IMPACT ESTIMATION (Literature-based)")
 print("=" * 60)
+print("EXPLORATORY SCENARIO ONLY")
+print("The estimates are not observed or locally validated Dhaka health outcomes.")
+print("LST is satellite-derived surface temperature, not human-level air temperature.")
 
 # ============================================================
 # 1. LOAD DATA
 # ============================================================
-df = pd.read_csv("03_results/prediction_2030.csv")
+corrected_prediction = "06_final_output/prediction_2030.csv"
+df = pd.read_csv(corrected_prediction if os.path.exists(corrected_prediction)
+                else "03_results/prediction_2030.csv")
 master = pd.read_csv("01_data/master/dhaka_green_space_master.csv")
 baseline_2025 = master[master['Year'] == 2025].copy()
 
@@ -34,13 +40,19 @@ df = df.merge(
 )
 df['LST_2025'] = df['LST_2025'].fillna(baseline_2025['LST'].mean())
 
-# Fix 2030: 2025 + warming shift
-WARMING_SHIFT = 0.25
-df['LST_2030'] = df['LST_2025'] + WARMING_SHIFT
+# Use the documented corrected 2030 model scenario when available.
+if 'LST_2030_pred' in df.columns:
+    df['LST_2030'] = df['LST_2030_pred']
+else:
+    WARMING_SHIFT = 0.25
+    df['LST_2030'] = df['LST_2025'] + WARMING_SHIFT
+    print("WARNING: No corrected 2030 model output; legacy +0.25 C shift used.")
 
 # Population per cell
 pop_total = 25_000_000
 df['Population_per_cell'] = pop_total / len(df)
+print("Population_per_cell is a uniform city-wide allocation assumption;")
+print("it is not a gridded population measurement.")
 
 print(f"Grid cells: {len(df)}")
 print(f"Total population (2030): {pop_total:,}")
@@ -194,9 +206,9 @@ plt.tight_layout()
 plt.savefig("03_results/maps/health_exposure_maps.png", dpi=150)
 plt.close()
 print()
-print("✅ Health exposure maps saved")
+print("Health exposure maps saved")
 
 print()
 print("=" * 60)
-print("✅ Health impact estimation complete")
+print("Health impact estimation complete")
 print("=" * 60)

@@ -1,0 +1,7 @@
+Year,grid_rows,unique_population,population_repeated,unique_density,Population_is_grid_level
+2000,6315,1,10500000,1,False
+2005,6315,1,12500000,1,False
+2010,6315,1,14500000,1,False
+2015,6315,1,17500000,1,False
+2020,6315,1,21000000,1,False
+2025,6315,1,23000000,1,False

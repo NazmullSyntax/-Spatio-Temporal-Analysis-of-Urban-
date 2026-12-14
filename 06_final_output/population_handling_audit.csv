@@ -1,0 +1,7 @@
+Year,Population,Density_per_km2,Population_is_grid_level,Population_is_uniform_grid_assumption,Interpretation
+2000,10500000,7180,False,False,City-wide annual population value repeated by merge script
+2005,12500000,8550,False,False,City-wide annual population value repeated by merge script
+2010,14500000,9910,False,False,City-wide annual population value repeated by merge script
+2015,17500000,11960,False,False,City-wide annual population value repeated by merge script
+2020,21000000,14350,False,False,City-wide annual population value repeated by merge script
+2025,23000000,15720,False,False,City-wide annual population value repeated by merge script

@@ -1,0 +1,13 @@
+{
+  "Baseline_year": 2025,
+  "Scenario_year": 2030,
+  "Cell_count": 1621,
+  "2025_observed_mean_LST_C": 26.323036686827624,
+  "2030_model_mean_LST_C": 25.66897616076312,
+  "2030_model_min_LST_C": 19.3734923562641,
+  "2030_model_max_LST_C": 33.24072365518184,
+  "Scenario_mean_change_C": -0.6540605260645052,
+  "Holdout_RMSE_C": 1.0701605245380486,
+  "Illusory_population_note": "25,000,000 is a city-wide 2030 assumption repeated across grid rows.",
+  "No_green_space_area_forecast": true
+}
